@@ -30,9 +30,10 @@
       max-width: 640px;
     }
     .policy h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 400;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       color: var(--black);
       margin: 40px 0 10px;
     }
@@ -45,10 +46,11 @@
     .policy li { margin-bottom: 6px; }
     .policy a { color: var(--black); }
     .contact-left h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 300;
-      line-height: 1.1;
+      font-family: inherit;
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 0.92;
+      letter-spacing: -0.05em;
       color: var(--black);
       margin-bottom: 16px;
     }
@@ -95,12 +97,12 @@
       flex-direction: column;
       gap: 8px;
       font-size: 13px;
-      letter-spacing: 0.04em;
-      color: var(--gray);
+      font-weight: 500;
+      color: var(--ink);
     }
     .contact-form input,
     .contact-form textarea {
-      font-family: 'Jost', sans-serif;
+      font-family: inherit;
       font-size: 16px;
       color: var(--text);
       background: transparent;
@@ -113,11 +115,11 @@
     .contact-form input:focus,
     .contact-form textarea:focus {
       outline: none;
-      border-bottom-color: var(--black);
+      border-bottom-color: var(--red);
     }
     .contact-form button {
       align-self: flex-start;
-      font-family: 'Jost', sans-serif;
+      font-family: inherit;
       font-size: 14px;
       letter-spacing: 0.04em;
       color: var(--white);
@@ -129,8 +131,9 @@
     }
     .contact-form button:hover,
     .contact-form button:focus-visible {
-      background: transparent;
-      color: var(--black);
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
     }
     @media (max-width: 680px) {
       .contact-section {
@@ -138,7 +141,7 @@
         gap: 48px;
         padding: 60px 0 80px;
       }
-      .contact-left h2 { font-size: 36px; }
+      .contact-left h2 { font-size: 52px; }
     }
     .footer-privacy {
       font-size: 12px;

@@ -36,6 +36,7 @@
       aspect-ratio: 3/4;
       object-fit: cover;
       object-position: center top;
+      filter: grayscale(1) contrast(1.05);
     }
 
     .about-content {
@@ -43,10 +44,11 @@
     }
 
     .about-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 300;
-      line-height: 1.1;
+      font-family: inherit;
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 0.92;
+      letter-spacing: -0.05em;
       color: var(--black);
       margin-bottom: 32px;
     }
@@ -59,11 +61,11 @@
     }
 
     .skills-label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gray);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      padding-top: 12px;
+      border-top: 2px solid var(--ink);
       margin-bottom: 16px;
       margin-top: 16px;
     }
@@ -81,14 +83,13 @@
     }
 
     .skill-name {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
+      font-size: 15px;
+      font-weight: 600;
       color: var(--black);
     }
 
     .skill-tools {
-      font-size: 12px;
+      font-size: 14px;
       color: var(--gray);
     }
 
@@ -102,7 +103,7 @@
         aspect-ratio: 4/3;
         width: 100%;
       }
-      .about-heading { font-size: 36px; }
+      .about-heading { font-size: 52px; }
     }
     .footer-privacy {
       font-size: 12px;
