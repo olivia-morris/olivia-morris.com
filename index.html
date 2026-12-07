@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <style>
     /* ── HERO ── */
     .hero {
@@ -48,7 +48,7 @@
 
     .hero-name {
       font-size: clamp(64px, 10.5vw, 148px);
-      font-weight: 600;
+      font-weight: 500;
       line-height: 0.86;
       letter-spacing: -0.055em;
       color: var(--ink);
@@ -257,6 +257,7 @@
       border: 1px solid var(--rule);
     }
     .static-img.report { object-fit: contain; }
+    .static-img.ad { aspect-ratio: 4 / 5; object-fit: cover; }
 
     /* reel player */
     .reel-card {
@@ -323,14 +324,12 @@
     .exp-logo-cell { grid-column: 3 / span 2; }
     .exp-logo {
       display: block;
-      width: 100%;
-      max-width: 110px;
-      height: 44px;
-      object-fit: contain;
-      object-position: left center;
-      filter: grayscale(1) contrast(1.1);
-      mix-blend-mode: multiply;
-      opacity: 0.85;
+      max-width: 120px;
+      max-height: 44px;
+      width: auto;
+      height: auto;
+      margin-top: 2px;
+      opacity: 0.9;
     }
 
     .exp-text { grid-column: 5 / span 8; }
@@ -447,7 +446,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="hero-photo-wrap fade-up">
-        <img src="img/hero-bw.webp" width="728" height="910" alt="Olivia Morris" class="hero-photo">
+        <img src="img/hero-color.webp" width="728" height="910" alt="Olivia Morris" class="hero-photo">
         <div class="hero-caption"><span>Olivia Morris</span><span>B.A. Communication Studies</span></div>
       </div>
     </section>
@@ -559,11 +558,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="case-media">
           <div class="media-pair">
             <div>
-              <img src="img/case-ad-a.webp" loading="lazy" alt="Ad A: Your b-roll is better than you think." class="static-img">
+              <img src="img/case-ad-a.webp" loading="lazy" alt="Ad A: Your b-roll is better than you think." class="static-img ad">
               <div class="media-cap"><b>Ad A</b> Statement</div>
             </div>
             <div>
-              <img src="img/case-ad-b.webp" loading="lazy" alt="Ad B: same clip, different edit." class="static-img">
+              <img src="img/case-ad-b.webp" loading="lazy" alt="Ad B: same clip, different edit." class="static-img ad">
               <div class="media-cap"><b>Ad B</b> Before and after</div>
             </div>
           </div>
@@ -596,7 +595,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="exp-item">
           <div class="exp-year">Mar–May 2026</div>
-          <div class="exp-logo-cell"><img src="img/logo-monica.webp" loading="lazy" alt="Monica Abrew RE/MAX" class="exp-logo"></div>
+          <div class="exp-logo-cell"><img src="img/logo-monica-mark.webp" loading="lazy" alt="Monica Abrew RE/MAX" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Social Media Manager</div>
             <div class="exp-company">Monica Abrew, RE/MAX</div>
@@ -606,7 +605,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="exp-item">
           <div class="exp-year">Aug 2025–May 2026</div>
-          <div class="exp-logo-cell"><img src="img/logo-august.webp" loading="lazy" alt="August Boutique" class="exp-logo"></div>
+          <div class="exp-logo-cell"><img src="img/logo-august-mark.webp" loading="lazy" alt="August Boutique" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Marketing Manager</div>
             <div class="exp-company">August Boutique</div>
@@ -616,7 +615,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="exp-item">
           <div class="exp-year">2025</div>
-          <div class="exp-logo-cell"><img src="img/logo-signal.webp" loading="lazy" alt="CSU Signal" class="exp-logo"></div>
+          <div class="exp-logo-cell"><img src="img/logo-signal-mark.webp" loading="lazy" alt="CSU Signal" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Social Media Producer</div>
             <div class="exp-company">CSU Signal</div>
@@ -626,7 +625,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="exp-item">
           <div class="exp-year">2024–2025</div>
-          <div class="exp-logo-cell"><img src="img/logo-roots.webp" loading="lazy" alt="Roots &amp; Routes" class="exp-logo"></div>
+          <div class="exp-logo-cell"><img src="img/logo-roots-mark.webp" loading="lazy" alt="Roots &amp; Routes" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Marketing Intern</div>
             <div class="exp-company">Roots &amp; Routes Intercultural Collaborations</div>
@@ -637,7 +636,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="exp-item">
           <div class="exp-year">2023–2025</div>
-          <div class="exp-logo-cell"><img src="img/logo-csu.webp" loading="lazy" alt="CSU Stanislaus" class="exp-logo"></div>
+          <div class="exp-logo-cell"><img src="img/logo-csu-mark.webp" loading="lazy" alt="CSU Stanislaus" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">B.A., Communication Studies</div>
             <div class="exp-company">California State University, Stanislaus</div>
