@@ -25,70 +25,100 @@
   <style>
     /* ── HERO ── */
     .hero {
-      padding: 80px 0 64px;
+      padding: 56px 0 72px;
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 56px;
-      align-items: start;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0 var(--gutter);
+      align-items: end;
     }
 
-    .hero-photo {
-      width: 200px;
-      height: 240px;
-      object-fit: cover;
-      object-position: center top;
-      filter: grayscale(8%);
+    .hero-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--gray);
+      padding-bottom: 14px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--rule);
     }
+    .hero-meta b { color: var(--ink); font-weight: 600; }
 
-    .hero-content {
-      padding-top: 8px;
-    }
+    .hero-content { grid-column: 1 / span 8; }
 
     .hero-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 52px;
-      font-weight: 300;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: var(--black);
-      margin-bottom: 8px;
+      font-size: clamp(64px, 10.5vw, 148px);
+      font-weight: 600;
+      line-height: 0.86;
+      letter-spacing: -0.055em;
+      color: var(--ink);
+      margin-left: -0.05em;
+      margin-bottom: 36px;
     }
 
     .hero-title {
-      font-size: 13px;
+      font-size: clamp(22px, 2.4vw, 30px);
       font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 15em;
+      margin-bottom: 36px;
+    }
+    .hero-title strong { font-weight: 600; }
+
+    .hero-photo-wrap {
+      grid-column: 9 / span 4;
+      position: relative;
+      align-self: end;
+    }
+
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      height: auto;
+    }
+
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 56px; height: 8px;
+      background: var(--red);
+    }
+
+    .hero-caption {
+      font-size: 12px;
       color: var(--gray);
-      margin-bottom: 32px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
     }
 
     .hero-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hero-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 18px;
-      border: 1px solid var(--light-gray);
-      font-size: 12px;
+      padding: 11px 18px;
+      border: 1px solid var(--ink);
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text);
+      color: var(--ink);
       text-decoration: none;
       transition: all 0.2s;
     }
 
-    .hero-link:hover {
-      background: var(--black);
-      border-color: var(--black);
-      color: var(--white);
-    }
+    .hero-link.primary { background: var(--ink); color: var(--paper); }
+    .hero-link:hover { background: var(--red); border-color: var(--red); color: var(--white); }
 
     .hero-link svg {
       width: 14px; height: 14px;
@@ -96,31 +126,145 @@
       flex-shrink: 0;
     }
 
-    /* ── DIVIDER ── */
-    .section-divider {
-      border: none;
-      border-top: 1px solid var(--light-gray);
-      margin: 0;
-    }
+    /* ── CASE STUDIES ── */
+    .work-section { padding: 24px 0 40px; }
 
-    /* ── REEL CAROUSEL ── */
-    .projects-section {
-      padding: 64px 0;
-    }
-
-    .reel-carousel {
+    .case {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0 var(--gutter);
+      padding: 40px 0 72px;
+      border-top: 1px solid var(--rule);
+    }
+    .case:first-of-type { border-top: none; padding-top: 0; }
+
+    .case-head { grid-column: 1 / span 5; }
+    .case-media { grid-column: 7 / span 6; }
+
+    .case-num {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
+    .case-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 2px 7px;
+    }
+
+    .case-title {
+      font-size: clamp(30px, 3.4vw, 42px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .case-client {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 32px;
+    }
+
+    .case-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px var(--gutter);
+      padding: 20px 0 24px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+    .case-stats.three { grid-template-columns: repeat(3, 1fr); }
+
+    .stat-value {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(30px, 3.2vw, 40px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .stat-value .red { font-weight: 600; }
+    .stat-label {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    .case-body { display: grid; gap: 18px; }
+
+    .case-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: var(--gutter);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .case-row dt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      padding-top: 1px;
+    }
+    .case-row.next dt { color: var(--red); }
+
+    .case-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 2px;
+    }
+    .case-link:hover { color: var(--red); }
+
+    .media-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .media-cap {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+    .media-cap b { color: var(--ink); font-weight: 600; }
+
+    .static-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--white);
+      border: 1px solid var(--rule);
+    }
+    .static-img.report { object-fit: contain; }
+
+    /* reel player */
     .reel-card {
       position: relative;
-      border-radius: 4px;
       overflow: hidden;
       cursor: pointer;
       aspect-ratio: 9/16;
-      background: #111;
+      background: var(--ink);
     }
 
     .reel-thumb {
@@ -131,235 +275,134 @@
       transition: opacity 0.3s;
     }
 
-    .reel-card video,
     .reel-card iframe {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: none;
       border: none;
     }
 
     .reel-card.playing .reel-thumb { opacity: 0; }
-    .reel-card.playing video,
     .reel-card.playing iframe { display: block; }
     .reel-card.playing .reel-play-btn { opacity: 0; pointer-events: none; }
 
     .reel-play-btn {
       position: absolute;
-      inset: 0;
+      left: 14px; bottom: 14px;
+      width: 44px; height: 44px;
+      background: var(--red);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.2s;
+      transition: transform 0.2s, opacity 0.2s;
     }
-
-    .reel-play-btn svg {
-      width: 52px; height: 52px;
-      fill: white;
-      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
-      transition: transform 0.2s;
-    }
-
-    .reel-card:hover .reel-play-btn svg {
-      transform: scale(1.1);
-    }
-
-    .reel-label {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 40px 14px 14px;
-      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 100%);
-      color: white;
-      pointer-events: none;
-    }
-
-    .reel-label-type {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0.8;
-      margin-bottom: 4px;
-    }
-
-    .reel-label-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-
-    @media (max-width: 680px) {
-      .reel-carousel {
-        display: flex;
-        gap: 12px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 8px;
-      }
-      .reel-card {
-        flex-shrink: 0;
-        width: 72vw;
-        scroll-snap-align: center;
-      }
-    }
+    .reel-play-btn svg { width: 22px; height: 22px; fill: var(--white); }
+    .reel-card:hover .reel-play-btn { transform: scale(1.06); }
 
     /* ── EXPERIENCE ── */
-    .experience-section {
-      padding: 64px 0 80px;
-    }
+    .experience-section { padding: 24px 0 80px; }
 
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Desktop: year | logo | text — all in one row */
     .exp-item {
       display: grid;
-      grid-template-columns: 72px 200px 1fr;
-      gap: 0 28px;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--light-gray);
-      align-items: center;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0 var(--gutter);
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
     }
-
-    .exp-item:last-child {
-      border-bottom: none;
-    }
+    .exp-item:last-child { border-bottom: none; }
 
     .exp-year {
-      font-size: 12px;
-      font-weight: 400;
+      grid-column: 1 / span 2;
+      font-size: 14px;
       color: var(--gray);
-      letter-spacing: 0.04em;
     }
 
-    /* All logos fill the 200px column, scaled proportionally */
+    .exp-logo-cell { grid-column: 3 / span 2; }
     .exp-logo {
       display: block;
       width: 100%;
-      height: 80px;
+      max-width: 110px;
+      height: 44px;
       object-fit: contain;
       object-position: left center;
+      filter: grayscale(1) contrast(1.1);
+      mix-blend-mode: multiply;
+      opacity: 0.85;
     }
 
-    /* Per-logo height tuning so they feel visually equal */
-    .exp-logo[alt="Monica Abrew RE/MAX"] { height: 80px; }
-    .exp-logo[alt="August Boutique"]     { height: 80px; }
-    .exp-logo[alt="CSU Signal"]          { height: 72px; width: 72px; }
-    .exp-logo[alt="Roots & Routes"]      { height: 72px; }
-    .exp-logo[alt="CSU Stanislaus"]      { height: 72px; width: 72px; }
+    .exp-text { grid-column: 5 / span 8; }
 
     .exp-role {
-      font-size: 15px;
+      font-size: 20px;
       font-weight: 600;
-      color: var(--black);
-      margin-bottom: 3px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
     }
 
     .exp-company {
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 14px;
       color: var(--gray);
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
+      margin: 2px 0 10px;
     }
 
     .exp-desc {
-      font-size: 13px;
-      color: #5d5d58;
-      line-height: 1.6;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.55;
+      max-width: 40em;
     }
-
-    .exp-link {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--black);
-      text-decoration: none;
-      border-bottom: 1px solid var(--black);
-      padding-bottom: 1px;
-    }
-    .exp-link:hover { opacity: 0.6; }
 
     .exp-quote {
-      margin-top: 14px;
-      padding-left: 14px;
-      border-left: 2px solid var(--light-gray);
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 17px;
-      line-height: 1.45;
-      color: var(--text);
+      margin-top: 18px;
+      padding-left: 18px;
+      border-left: 3px solid var(--red);
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+      color: var(--ink);
+      max-width: 34em;
     }
     .exp-quote cite {
       display: block;
-      margin-top: 6px;
-      font-family: 'Jost', sans-serif;
+      margin-top: 8px;
       font-style: normal;
-      font-size: 11px;
-      letter-spacing: 0.04em;
+      font-size: 13px;
       color: var(--gray);
+      letter-spacing: 0;
+    }
+
+    /* ── TABLET ── */
+    @media (max-width: 900px) {
+      .case-head { grid-column: 1 / -1; margin-bottom: 32px; }
+      .case-media { grid-column: 1 / -1; }
+      .hero-content { grid-column: 1 / span 7; }
+      .hero-photo-wrap { grid-column: 8 / span 5; }
     }
 
     /* ── MOBILE ── */
     @media (max-width: 680px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 48px 0 48px;
-      }
-      .hero-photo { width: 140px; height: 168px; }
-      .hero-name { font-size: 38px; }
+      .hero { padding: 28px 0 48px; }
+      .hero-meta { margin-bottom: 28px; }
+      .hero-meta span:last-child { display: none; }
+      .hero-content { grid-column: 1 / -1; order: 2; }
+      .hero-photo-wrap { grid-column: 1 / span 8; order: 1; margin-bottom: 28px; }
+      .hero-name { font-size: 19vw; margin-bottom: 24px; }
+      .hero-caption { display: none; }
 
-      .projects-grid { grid-template-columns: 1fr; }
+      .case { padding: 32px 0 56px; }
+      .case-stats.three { grid-template-columns: repeat(2, 1fr); }
+      .case-row { grid-template-columns: 1fr; gap: 2px; }
 
-      /* Mobile: year spans top, logo left, text right */
-      .exp-item {
-        display: grid;
-        grid-template-columns: 100px 1fr;
-        grid-template-rows: auto auto;
-        gap: 8px 16px;
-        padding: 28px 0;
-      }
-
-      /* Year spans full width on top */
-      .exp-year {
-        grid-column: 1 / -1;
-      }
-
-      /* Logo in left column */
-      .exp-logo {
-        height: 60px;
-        width: 100%;
-        object-position: left center;
-      }
-
-      .exp-logo[alt="Monica Abrew RE/MAX"] { height: 52px; }
-      .exp-logo[alt="August Boutique"]     { height: 60px; }
-      .exp-logo[alt="CSU Signal"]          { height: 52px; width: 52px; }
-      .exp-logo[alt="Roots & Routes"]      { height: 48px; }
-      .exp-logo[alt="CSU Stanislaus"]      { height: 52px; width: 52px; }
-
-      /* Text in right column */
-      .exp-text {
-        align-self: center;
-      }
+      .exp-item { gap: 6px 16px; padding: 24px 0; }
+      .exp-year { grid-column: 1 / -1; order: 1; }
+      .exp-logo-cell { display: none; }
+      .exp-text { grid-column: 1 / -1; order: 2; }
     }
-    .footer-privacy {
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--gray);
-      text-decoration: none;
-      margin-left: 8px;
-    }
-    .footer-privacy:hover { color: var(--black); }
   </style>
 </head>
 <body>
@@ -382,12 +425,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Hero -->
     <section class="hero">
-      <img src="img/hero.webp" width="200" height="240" alt="Olivia Morris" class="hero-photo fade-up">
+      <div class="hero-meta fade-up"><span><b>Social Media &amp; Marketing</b></span><span>Central Valley, California</span></div>
+
       <div class="hero-content">
         <h1 class="hero-name fade-up">Olivia<br>Morris</h1>
-        <p class="hero-title fade-up">Social Media &amp; Marketing</p>
+        <p class="hero-title fade-up">I make social content, <strong>then measure what works.</strong></p>
         <div class="hero-links fade-up">
-          <a href="mailto:oliviamorris223@gmail.com" class="hero-link">
+          <a href="mailto:oliviamorris223@gmail.com" class="hero-link primary">
             <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
             Email
           </a>
@@ -401,79 +445,158 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </a>
         </div>
       </div>
+
+      <div class="hero-photo-wrap fade-up">
+        <img src="img/hero-bw.webp" width="728" height="910" alt="Olivia Morris" class="hero-photo">
+        <div class="hero-caption"><span>Olivia Morris</span><span>B.A. Communication Studies</span></div>
+      </div>
     </section>
 
-    <hr class="section-divider">
+    <!-- Selected work -->
+    <section class="work-section" id="work">
+      <div class="section-label">Selected work <span class="count">03 projects</span></div>
 
-    <!-- Reels -->
-    <section class="projects-section" id="work">
-      <div class="section-label">Work Samples</div>
-      <div class="reel-carousel">
+      <!-- Case 01: CSU Signal -->
+      <article class="case">
+        <div class="case-head">
+          <div class="case-num">01</div>
+          <h2 class="case-title">Growing a student newsroom on Instagram</h2>
+          <div class="case-client">CSU Signal · Social Media Producer · 2025</div>
 
-        <!-- Reel 1: Home Tour -->
-        <div class="reel-card fade-up" onclick="playReel(this)">
-          <img src="img/reel-gantry.webp" loading="lazy" alt="Home Tour" class="reel-thumb">
-          <iframe src="https://player.vimeo.com/video/1185644165?autoplay=1&loop=1&muted=0&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
-          <div class="reel-play-btn">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <div class="case-stats">
+            <div><div class="stat-value">225.9K</div><div class="stat-label">Instagram views, <span class="red">+1,819%</span> in five months</div></div>
+            <div><div class="stat-value">35.2K</div><div class="stat-label">Accounts reached, <span class="red">+278%</span></div></div>
           </div>
-          <div class="reel-label">
-            <div class="reel-label-type">Real Estate · Monica Abrew</div>
-            <div class="reel-label-title">2517 Gantry Drive</div>
-          </div>
+
+          <dl class="case-body">
+            <div class="case-row"><dt>Problem</dt><dd>Signal, the CSU Stanislaus student news outlet, needed its Instagram to reach beyond a small core audience.</dd></div>
+            <div class="case-row"><dt>Approach</dt><dd>Shifted the account to event-based, community-focused Reels, and led social media strategy workshops for journalism students.</dd></div>
+            <div class="case-row"><dt>Result</dt><dd>Views grew to 225.9K and reach to 35.2K over five months.</dd></div>
+          </dl>
+          <a href="img/signal-report.webp" target="_blank" rel="noopener" class="case-link" id="signal-report">View the growth report →</a>
         </div>
 
-        <!-- Reel 2: Buyer's Agent 101 -->
-        <div class="reel-card fade-up" onclick="playReel(this)">
-          <img src="img/reel-buyers-agent.webp" loading="lazy" alt="Buyer's Agent 101" class="reel-thumb">
-          <iframe src="https://player.vimeo.com/video/1185716040?autoplay=1&loop=1&muted=0&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
-          <div class="reel-play-btn">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-          <div class="reel-label">
-            <div class="reel-label-type">Real Estate · Monica Abrew</div>
-            <div class="reel-label-title">Buyer's Agent 101</div>
-          </div>
-        </div>
-
-        <!-- Reel 3: Women's History Month -->
-        <div class="reel-card fade-up" onclick="playReel(this)">
-          <img src="img/reel-whm.webp" loading="lazy" alt="Women's History Month" class="reel-thumb">
-          <iframe src="https://player.vimeo.com/video/1185713611?autoplay=1&loop=1&muted=0&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
-          <div class="reel-play-btn">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-          <div class="reel-label">
-            <div class="reel-label-type">Editorial · CSU Signal</div>
-            <div class="reel-label-title">CSU Signal Celebrates Women's History Month</div>
+        <div class="case-media">
+          <div class="media-pair">
+            <div>
+              <div class="reel-card" onclick="playReel(this)">
+                <img src="img/reel-whm.webp" loading="lazy" alt="CSU Signal Women's History Month Reel" class="reel-thumb">
+                <iframe data-src="https://player.vimeo.com/video/1185713611?autoplay=1&loop=1&muted=0&title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen title="Women's History Month Reel"></iframe>
+                <div class="reel-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+              </div>
+              <div class="media-cap"><b>Reel</b> Women's History Month</div>
+            </div>
+            <div>
+              <a href="img/signal-report.webp" target="_blank" rel="noopener"><img src="img/signal-report.webp" loading="lazy" alt="CSU Signal Instagram growth report" class="static-img report"></a>
+              <div class="media-cap"><b>Report</b> Five-month Instagram growth</div>
+            </div>
           </div>
         </div>
+      </article>
 
-      </div>
+      <!-- Case 02: Monica Abrew -->
+      <article class="case">
+        <div class="case-head">
+          <div class="case-num">02</div>
+          <h2 class="case-title">Building a realtor's personal brand</h2>
+          <div class="case-client">Monica Abrew, RE/MAX · Social Media Manager · 2026</div>
+
+          <div class="case-stats">
+            <div><div class="stat-value">5.3K</div><div class="stat-label">Views on top-performing Reels</div></div>
+            <div><div class="stat-value">3 formats</div><div class="stat-label">Reels, static posts and Stories</div></div>
+          </div>
+
+          <dl class="case-body">
+            <div class="case-row"><dt>Problem</dt><dd>A Central Valley realtor wanted an Instagram presence that showed both her listings and her expertise.</dd></div>
+            <div class="case-row"><dt>Approach</dt><dd>Edited Reels that paired listing tours with educational explainers, plus static posts and Stories scheduled in Meta Business Suite.</dd></div>
+            <div class="case-row"><dt>Result</dt><dd>Top Reels reached 5.3K views.</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-media">
+          <div class="media-pair">
+            <div>
+              <div class="reel-card" onclick="playReel(this)">
+                <img src="img/reel-gantry.webp" loading="lazy" alt="2517 Gantry Drive home tour Reel" class="reel-thumb">
+                <iframe data-src="https://player.vimeo.com/video/1185644165?autoplay=1&loop=1&muted=0&title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen title="2517 Gantry Drive Reel"></iframe>
+                <div class="reel-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+              </div>
+              <div class="media-cap"><b>Listing tour</b> 2517 Gantry Drive</div>
+            </div>
+            <div>
+              <div class="reel-card" onclick="playReel(this)">
+                <img src="img/reel-buyers-agent.webp" loading="lazy" alt="Buyer's Agent 101 Reel" class="reel-thumb">
+                <iframe data-src="https://player.vimeo.com/video/1185716040?autoplay=1&loop=1&muted=0&title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen title="Buyer's Agent 101 Reel"></iframe>
+                <div class="reel-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+              </div>
+              <div class="media-cap"><b>Explainer</b> Buyer's Agent 101</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 03: Paid ads test -->
+      <article class="case">
+        <div class="case-head">
+          <div class="case-num">03 <span class="case-status">In progress</span></div>
+          <h2 class="case-title">Teaching myself Meta and Google Ads</h2>
+          <div class="case-client">Self-directed campaign · Oct 2026</div>
+
+          <div class="case-stats three">
+            <div><div class="stat-value">2</div><div class="stat-label">Ad platforms set up end to end</div></div>
+            <div><div class="stat-value">3</div><div class="stat-label">Tracking tools connected</div></div>
+            <div><div class="stat-value">2</div><div class="stat-label">Ad concepts tested</div></div>
+          </div>
+
+          <dl class="case-body">
+            <div class="case-row"><dt>Problem</dt><dd>Learn both ad platforms end to end, and find out whether a statement ad or a before-and-after ad drives more visits.</dd></div>
+            <div class="case-row"><dt>Approach</dt><dd>Designed a statement ad and a before-and-after ad for Meta, and built a Google Search campaign. Tracked visits with Google Tag Manager, GA4 and the Meta Pixel.</dd></div>
+            <div class="case-row"><dt>Result</dt><dd>Learned two lessons for round two. Meta sends most of the budget to one ad when both share an ad set, so a fair test needs separate ad sets. On Google, my first keywords were too niche to get impressions.</dd></div>
+            <div class="case-row next"><dt>Next</dt><dd>Rerunning Google with broader keywords such as “social media manager” and “freelance video editor,” plus negative keywords to filter out job seekers.</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-media">
+          <div class="media-pair">
+            <div>
+              <img src="img/case-ad-a.webp" loading="lazy" alt="Ad A: Your b-roll is better than you think." class="static-img">
+              <div class="media-cap"><b>Ad A</b> Statement</div>
+            </div>
+            <div>
+              <img src="img/case-ad-b.webp" loading="lazy" alt="Ad B: same clip, different edit." class="static-img">
+              <div class="media-cap"><b>Ad B</b> Before and after</div>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <script>
       function playReel(card) {
-        if (!card.querySelector('iframe')) return;
+        const frame = card.querySelector('iframe');
+        if (!frame) return;
         if (card.classList.contains('playing')) {
           card.classList.remove('playing');
+          frame.removeAttribute('src');
         } else {
-          document.querySelectorAll('.reel-card.playing').forEach(c => c.classList.remove('playing'));
+          document.querySelectorAll('.reel-card.playing').forEach(c => {
+            c.classList.remove('playing');
+            c.querySelector('iframe').removeAttribute('src');
+          });
+          frame.src = frame.dataset.src;
           card.classList.add('playing');
         }
       }
     </script>
 
-    <hr class="section-divider">
-
     <!-- Experience & Education -->
     <section class="experience-section">
-      <div class="section-label">Experience &amp; Education</div>
+      <div class="section-label">Experience &amp; education <span class="count">2023–2026</span></div>
       <div class="exp-list">
 
-        <div class="exp-item fade-up">
-          <div class="exp-year">March 2026–<br>May 2026</div>
-          <img src="img/logo-monica.webp" loading="lazy" alt="Monica Abrew RE/MAX" class="exp-logo">
+        <div class="exp-item">
+          <div class="exp-year">Mar–May 2026</div>
+          <div class="exp-logo-cell"><img src="img/logo-monica.webp" loading="lazy" alt="Monica Abrew RE/MAX" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Social Media Manager</div>
             <div class="exp-company">Monica Abrew, RE/MAX</div>
@@ -481,9 +604,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="exp-item fade-up">
-          <div class="exp-year">August 2025–<br>May 2026</div>
-          <img src="img/logo-august.webp" loading="lazy" alt="August Boutique" class="exp-logo">
+        <div class="exp-item">
+          <div class="exp-year">Aug 2025–May 2026</div>
+          <div class="exp-logo-cell"><img src="img/logo-august.webp" loading="lazy" alt="August Boutique" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Marketing Manager</div>
             <div class="exp-company">August Boutique</div>
@@ -491,20 +614,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="exp-item fade-up">
+        <div class="exp-item">
           <div class="exp-year">2025</div>
-          <img src="img/logo-signal.webp" loading="lazy" alt="CSU Signal" class="exp-logo">
+          <div class="exp-logo-cell"><img src="img/logo-signal.webp" loading="lazy" alt="CSU Signal" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Social Media Producer</div>
             <div class="exp-company">CSU Signal</div>
             <div class="exp-desc">Grew Signal's Instagram views to 225.9K (+1,819%) and reach to 35.2K (+278%) in five months by shifting to event-based, community-focused Reels. Led social media strategy workshops for journalism students.</div>
-            <a href="img/signal-report.webp" target="_blank" rel="noopener" class="exp-link" id="signal-report">View growth report</a>
           </div>
         </div>
 
-        <div class="exp-item fade-up">
-          <div class="exp-year">2024–<br>2025</div>
-          <img src="img/logo-roots.webp" loading="lazy" alt="Roots & Routes" class="exp-logo">
+        <div class="exp-item">
+          <div class="exp-year">2024–2025</div>
+          <div class="exp-logo-cell"><img src="img/logo-roots.webp" loading="lazy" alt="Roots &amp; Routes" class="exp-logo"></div>
           <div class="exp-text">
             <div class="exp-role">Marketing Intern</div>
             <div class="exp-company">Roots &amp; Routes Intercultural Collaborations</div>
@@ -513,13 +635,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="exp-item fade-up">
-          <div class="exp-year">2023–<br>2025</div>
-          <img src="img/logo-csu.webp" loading="lazy" alt="CSU Stanislaus" class="exp-logo">
+        <div class="exp-item">
+          <div class="exp-year">2023–2025</div>
+          <div class="exp-logo-cell"><img src="img/logo-csu.webp" loading="lazy" alt="CSU Stanislaus" class="exp-logo"></div>
           <div class="exp-text">
-            <div class="exp-role">Bachelor of Arts, Communication Studies</div>
+            <div class="exp-role">B.A., Communication Studies</div>
             <div class="exp-company">California State University, Stanislaus</div>
-            <div class="exp-desc">Honors: magna cum laude</div>
+            <div class="exp-desc">Magna cum laude</div>
           </div>
         </div>
 
