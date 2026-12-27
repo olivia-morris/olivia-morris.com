@@ -95,12 +95,13 @@
     @media (max-width: 680px) {
       .about-section {
         grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 60px 0 80px;
+        gap: 32px;
+        padding: 32px 0 72px;
       }
       .about-photo {
-        aspect-ratio: 4/3;
-        width: 100%;
+        aspect-ratio: 4/5;
+        width: 66%;
+        object-position: center 15%;
       }
       .about-heading { font-size: 52px; }
     }
@@ -112,6 +113,14 @@
       margin-left: 8px;
     }
     .footer-privacy:hover { color: var(--black); }
+
+    .text-link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--red);
+      transition: color 0.2s;
+    }
+    .text-link:hover { color: var(--red); }
   </style>
 </head>
 <body>
@@ -139,10 +148,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="section-label">About Me</div>
         <h2 class="about-heading fade-up">Olivia Morris</h2>
         <p class="about-text fade-up">
-          I chose Communication Studies because I'm curious about what happens to a message once it enters the public imagination. A fashion editor's offhand remark gave Dior's first collection its name. Corita Kent, a nun turned pop artist, borrowed ad language and road sign visuals to make protest posters that stopped people in their tracks. Why does one message define a culture while another is forgotten in an instant?
-        </p>
-        <p class="about-text fade-up">
-          Social media lets me test that question every day. Across real estate, retail, and student media, I've shot Reels on-site, written SEO-driven copy, and turned analytics into strategy, learning what makes people stop scrolling.
+          A good hook reads like a Tube ride through London: a second look, a rush to the head, and a reinvented self just steps away. Social media is where I test it every day. Across real estate, retail, and student media, I've shot Reels on-site, written SEO-driven copy, and turned analytics into strategy, learning what makes people stop scrolling.
         </p>
         <p class="about-text fade-up">
           Based in the Central Valley, available everywhere.
