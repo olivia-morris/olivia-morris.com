@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <style>
     /* ── HERO ── */
     .hero {
@@ -108,17 +108,17 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 18px;
-      border: 1px solid var(--ink);
+      padding: 13px 20px;
+      border: 1.5px solid var(--ink);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink);
       text-decoration: none;
-      transition: all 0.2s;
     }
 
-    .hero-link.primary { background: var(--ink); color: var(--paper); }
-    .hero-link:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+    .hero-link.primary { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .hero-link.primary:hover { background: var(--ink); border-color: var(--ink); }
+    .hero-link:not(.primary):hover { border-color: var(--blue); color: var(--blue); }
 
     .hero-link svg {
       width: 14px; height: 14px;
@@ -142,6 +142,8 @@
     .case-media { grid-column: 7 / span 6; }
 
     .case-num {
+      font-family: var(--display);
+      font-stretch: 125%;
       font-size: 15px;
       font-weight: 600;
       color: var(--red);
@@ -188,6 +190,8 @@
     .case-stats.three { grid-template-columns: repeat(3, 1fr); }
 
     .stat-value {
+      font-family: var(--display);
+      font-stretch: 125%;
       font-variant-numeric: tabular-nums;
       font-size: clamp(30px, 3.2vw, 40px);
       font-weight: 600;
@@ -228,10 +232,10 @@
       font-weight: 500;
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 2px solid var(--red);
+      border-bottom: 2px solid var(--blue);
       padding-bottom: 2px;
     }
-    .case-link:hover { color: var(--red); }
+    .case-link:hover { color: var(--blue); }
 
     .media-pair {
       display: grid;
@@ -402,6 +406,42 @@
       .exp-logo-cell { display: none; }
       .exp-text { grid-column: 1 / -1; order: 2; }
     }
+
+    /* footnote on the hero line */
+    .fn { position: relative; display: inline-block; vertical-align: super; line-height: 1; margin: 0 4px 0 2px; }
+    .fn-mark {
+      font: 700 11px/1 var(--display);
+      font-stretch: 125%;
+      color: var(--blue);
+      background: transparent;
+      border: 1.5px solid var(--blue);
+      width: 20px; height: 20px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .fn-mark:hover, .fn-mark:focus-visible { background: var(--blue); color: var(--white); outline: none; }
+    .fn-note {
+      position: absolute;
+      left: 0; top: 30px;
+      width: min(300px, 78vw);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.5;
+      padding: 12px 14px;
+      visibility: hidden;
+      z-index: 20;
+    }
+    .fn:hover .fn-note, .fn-mark:focus + .fn-note { visibility: visible; }
+
+    @media (max-width: 680px) {
+      .hero-title { position: relative; }
+      .fn { position: static; }
+      .fn-note { left: 0; right: 0; width: auto; top: calc(100% + 8px); }
+      .hero-link { padding: 12px 14px; gap: 7px; }
+    }
   </style>
 </head>
 <body>
@@ -428,7 +468,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="hero-content">
         <h1 class="hero-name fade-up">Olivia<br>Morris</h1>
-        <p class="hero-title fade-up"><strong>Mind the gap.</strong> Every good hook opens one.</p>
+        <p class="hero-title fade-up"><strong>Mind the gap.</strong><span class="fn"><button type="button" class="fn-mark" aria-describedby="fn1" aria-label="Footnote">1</button><span role="tooltip" id="fn1" class="fn-note">Psychologist George Loewenstein called it the information gap: the pull between what you know and what you want to know.</span></span> Every good hook opens one.</p>
         <div class="hero-links fade-up">
           <a href="mailto:oliviamorris223@gmail.com" class="hero-link primary">
             <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
